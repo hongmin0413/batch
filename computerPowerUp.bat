@@ -82,10 +82,12 @@ if %isOpenBcompare% equ true (
 	rem 2026.08.01 alms增加cloud，當有連接到雲端時 
 	rem 2026.08.29 調整比對名稱 
 	rem 2026.10.23 增加program-setting，並移除沒用到的 
+	rem 2026.10.23 增加bus-simulator 
 	if exist "!cloudDir!" (
 		start "" /min "!bcompareExe!" "cloud <--> alms" && timeout /t 5 /nobreak>nul
 		rem start "" /min "!bcompareExe!" "batch <--> batch-dev" && timeout /t 5 /nobreak>nul
 		start "" /min "!bcompareExe!" "cloud <--> batch-dev" && timeout /t 5 /nobreak>nul
+		start "" /min "!bcompareExe!" "cloud <--> bus-simulator" && timeout /t 5 /nobreak>nul
 		start "" /min "!bcompareExe!" "cloud <--> program-setting" && timeout /t 5 /nobreak>nul
 	)
 	rem start "" /min "!bcompareExe!" "local <--> gitSetting" && timeout /t 5 /nobreak>nul
