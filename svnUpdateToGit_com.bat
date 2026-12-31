@@ -105,7 +105,8 @@ if "%gitName%" neq "" (
 		if "!isHasCommit!" equ "true" (
 			cd /d "%localGitDirPath%"
 			rem 2026.10.21 腳本改放Zed全域資料夾，所有專案共用同一份，個別專案不再放fetchRemoteGit.ps1 
-			pwsh -File "%APPDATA%\Zed\taskScript\fetchRemoteGit.ps1"
+			rem 2026.12.30 腳本改放 PowerShell 設定檔資料夾的 gitTool，Zed、Cursor、SourceGit 共用同一份 
+			pwsh -NoProfile -Command "& (Join-Path (Split-Path $PROFILE) 'gitTool\fetchRemoteGit.ps1')"
 			rem 2026.08.06 若更新失敗，不要直接離開，這樣才能看錯誤訊息 
 			if "!errorlevel!" neq "0" (
 				set isExitAfterSync=false
